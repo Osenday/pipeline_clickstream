@@ -5,6 +5,8 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
+.ruff_cache/
 
 # Virtual environments
 .venv
@@ -13,12 +15,13 @@ wheels/
 env
 .env
 
-# Data
+# Data (landing y estado local; se regeneran con el pipeline)
 data/*
 !data/.gitkeep
-!data/raw/.gitkeep
-!data/interim/.gitkeep
-!data/processed/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
 
 # bin
 images/*

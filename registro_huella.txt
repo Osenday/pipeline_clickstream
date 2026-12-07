@@ -1,0 +1,26 @@
+{
+  "global": "fb3c516e8b25dcd0",
+  "tablas": {
+    "gold.dim_tiempo": {
+      "filas": 2208,
+      "hash": "fd5da6c4d815614f"
+    },
+    "gold.dim_categoria": {
+      "filas": 615,
+      "hash": "2bcd37e56557f957"
+    },
+    "gold.dim_producto": {
+      "filas": 106380,
+      "hash": "6cf55cd5d64389d5"
+    },
+    "gold.dim_usuario": {
+      "filas": 520297,
+      "hash": "ed0f7100462cfe5d"
+    },
+    "gold.fact_eventos": {
+      "filas": 3878222,
+      "hash": "56517e11a5ca80d0"
+    }
+  }
+}
+

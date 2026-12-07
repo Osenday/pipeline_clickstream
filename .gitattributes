@@ -1,0 +1,8 @@
+# Fines de línea LF en todo el repo: los scripts corren dentro de contenedores Linux.
+* text=auto eol=lf
+
+*.pdf  binary
+*.docx binary
+*.png  binary
+*.jpg  binary
+*.parquet binary
