@@ -1,0 +1,79 @@
+{
+  "nombre": "Clickstream — Gerencia",
+  "descripcion": "P1–P4 sobre eventos reales de REES46 (nov. 2019, UTC) y salud del pipeline. Fuente: esquema gold.",
+  "tarjetas": [
+    {
+      "clave": "texto_intro",
+      "tipo": "texto",
+      "texto": "## Clickstream — Gerencia\nEventos reales de navegación de una tienda multicategoría (REES46, **noviembre 2019, horas en UTC**). «Hoy» = último día cargado. Se actualiza cada 5 min con el flujo continuo.",
+      "layout": {"row": 0, "col": 0, "size_x": 24, "size_y": 2}
+    },
+    {
+      "clave": "p1",
+      "nombre": "P1 · Top 5 productos más vistos del día",
+      "display": "table",
+      "sql": "SELECT fecha, product_id, marca, categoria, category_code, vistas\nFROM gold.v_p1_top5_vistos_dia\nORDER BY vistas DESC",
+      "visualizacion": {},
+      "layout": {"row": 2, "col": 0, "size_x": 12, "size_y": 6}
+    },
+    {
+      "clave": "p3",
+      "nombre": "P3 · Horas pico (promedio de interacciones por día, hora UTC)",
+      "display": "bar",
+      "sql": "SELECT hora_utc, promedio_por_dia\nFROM gold.v_p3_horas_pico\nORDER BY hora_utc",
+      "visualizacion": {"graph.dimensions": ["hora_utc"], "graph.metrics": ["promedio_por_dia"],
+                        "graph.x_axis.title_text": "Hora (UTC)", "graph.y_axis.title_text": "Interacciones promedio por día"},
+      "layout": {"row": 2, "col": 12, "size_x": 12, "size_y": 6}
+    },
+    {
+      "clave": "p2_barras",
+      "nombre": "P2 · Tasa de carrito y de compra por categoría",
+      "display": "bar",
+      "sql": "SELECT categoria, tasa_carrito, tasa_compra\nFROM gold.v_p2_embudo_categoria\nWHERE categoria <> 'sin_clasificar'\nORDER BY vistas DESC",
+      "visualizacion": {"graph.dimensions": ["categoria"], "graph.metrics": ["tasa_carrito", "tasa_compra"],
+                        "graph.x_axis.title_text": "Categoría (nivel 1)", "graph.y_axis.title_text": "Tasa sobre vistas"},
+      "layout": {"row": 8, "col": 0, "size_x": 14, "size_y": 7}
+    },
+    {
+      "clave": "p2_tabla",
+      "nombre": "P2 · Embudo por categoría y alerta de abandono",
+      "display": "table",
+      "sql": "SELECT categoria, vistas, carritos, compras, tasa_carrito, tasa_compra, alerta_abandono\nFROM gold.v_p2_embudo_categoria\nORDER BY alerta_abandono DESC, vistas DESC",
+      "visualizacion": {},
+      "layout": {"row": 8, "col": 14, "size_x": 10, "size_y": 7}
+    },
+    {
+      "clave": "p4",
+      "nombre": "P4 · Precio: comprado vs. visto y abandonado",
+      "display": "bar",
+      "sql": "SELECT grupo, precio_promedio, precio_mediana, pares_sesion_producto\nFROM gold.v_p4_precio_compra_vs_abandono\nORDER BY grupo",
+      "visualizacion": {"graph.dimensions": ["grupo"], "graph.metrics": ["precio_promedio", "precio_mediana"],
+                        "graph.show_values": true, "graph.y_axis.title_text": "Precio (USD)"},
+      "layout": {"row": 15, "col": 0, "size_x": 12, "size_y": 6}
+    },
+    {
+      "clave": "salud",
+      "nombre": "Salud del pipeline (última corrida)",
+      "display": "table",
+      "sql": "SELECT estado, inicio, fin, filas_leidas, filas_escritas, filas_rechazadas,\n       hechos_totales, ultimo_evento_fuente, frescura_min, pruebas_no_ok\nFROM gold.v_salud_pipeline",
+      "visualizacion": {},
+      "layout": {"row": 15, "col": 12, "size_x": 12, "size_y": 6}
+    },
+    {
+      "clave": "corridas",
+      "nombre": "Registro de corridas (últimas 15)",
+      "display": "table",
+      "sql": "SELECT inicio, left(run_id::text, 8) AS run, estado, filas_leidas, filas_escritas,\n       filas_rechazadas, duracion_s, detalle->>'huella_gold' AS huella_gold\nFROM meta.run_log\nWHERE paso = 'RESUMEN'\nORDER BY inicio DESC\nLIMIT 15",
+      "visualizacion": {},
+      "layout": {"row": 21, "col": 0, "size_x": 14, "size_y": 7}
+    },
+    {
+      "clave": "pruebas",
+      "nombre": "Pruebas de filas malas (última corrida)",
+      "display": "table",
+      "sql": "SELECT prueba, severidad, resultado, filas_malas, descripcion\nFROM meta.test_results\nWHERE run_id = (SELECT run_id FROM meta.test_results ORDER BY ejecutado_en DESC LIMIT 1)\nORDER BY prueba",
+      "visualizacion": {},
+      "layout": {"row": 21, "col": 14, "size_x": 10, "size_y": 7}
+    }
+  ]
+}
